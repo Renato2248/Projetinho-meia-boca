@@ -231,6 +231,8 @@ html.dark-mode .main-nav {
     background: linear-gradient(135deg, var(--cor-verde-agua), var(--cor-azul-turquesa));
     color: white !important;
     margin-left: auto;
+    padding-top: 1rem;
+    
 }
 
 /* =========================================== */
@@ -677,9 +679,11 @@ html.dark-mode .category-card h3 {
     background: var(--cor-branca);
     border-radius: 20px;
     padding: 1.5rem;
+    padding-bottom: 0.5rem;
     box-shadow: 0 5px 20px var(--cor-sombra);
     transition: all 0.3s ease;
     min-width: 250px;
+    max-width: 220px;
     flex-shrink: 0;
     cursor: pointer;
     position: relative;
@@ -701,6 +705,7 @@ html.dark-mode .book-card {
     background: linear-gradient(135deg, var(--cor-azul-turquesa), var(--cor-verde-agua));
     border-radius: 15px;
     margin-bottom: 1rem;
+    margin-top: 3rem;
     overflow: hidden;
     position: relative;
 }
@@ -729,7 +734,7 @@ html.dark-mode .book-title {
 
 .book-author {
     font-size: 0.9rem;
-    color: var(--cor-cinza-claro);
+    color: var(--cor-branco-claro);
     margin-bottom: 0.5rem;
     font-style: italic;
 }
