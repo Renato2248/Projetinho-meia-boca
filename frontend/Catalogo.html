@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BiblioTec - Catálogo Completo</title>
+    <link rel="stylesheet" href="./css/Catalogo.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        if (localStorage.getItem('darkMode') !== 'false') {
+            document.documentElement.classList.add('dark-mode');
+        }
+    </script>
+</head>
+
+<body>
+    <!-- Header com efeito de vidro -->
+    <header class="glass-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Catálogo<span>Digital</span></h1>
+                    <p>BiblioTec - Sua biblioteca completa</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="user-status" id="userStatus">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Convidado</span>
+                </div>
+                <button class="dark-mode-toggle" id="dark-mode-btn" title="Alternar modo escuro/claro">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de pesquisa avançada -->
+    <div class="search-hero">
+        <div class="search-container">
+            <div class="search-wrapper">
+                <div class="search-input-group">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-bar" placeholder="Buscar livros, autores, categorias..." />
+                    <button class="search-btn">Pesquisar</button>
+                </div>
+                
+                <div class="search-filters">
+                    <button class="filter-btn active" data-filter="todos">
+                        <i class="fas fa-layer-group"></i>
+                        <span>Todos</span>
+                    </button>
+                    <button class="filter-btn" data-filter="ebook">
+                        <i class="fas fa-file-alt"></i>
+                        <span>E-books</span>
+                    </button>
+                    <button class="filter-btn" data-filter="audiolivro">
+                        <i class="fas fa-headphones"></i>
+                        <span>Audiolivros</span>
+                    </button>
+                    <button class="filter-btn" data-filter="disponivel">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Disponíveis</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegação principal -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="./inicio.html" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Início</span>
+            </a>
+            <a href="./catalogo.html" class="nav-link active">
+                <i class="fas fa-search"></i>
+                <span>Catálogo</span>
+            </a>
+            <a href="./favoritos.html" class="nav-link">
+                <i class="fas fa-heart"></i>
+                <span>Favoritos</span>
+                <span class="badge" id="favoriteCount">0</span>
+            </a>
+            <a href="./reservas.html" class="nav-link">
+                <i class="fas fa-bookmark"></i>
+                <span>Reservas</span>
+            </a>
+            <a href="./login.html" class="nav-link login-link" id="btnAuth">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Login</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Conteúdo principal -->
+    <main class="catalog-main">
+        <!-- Sidebar de filtros -->
+        <aside class="catalog-sidebar">
+            <div class="sidebar-section">
+                <h3><i class="fas fa-filter"></i> Filtros</h3>
+                
+                <div class="filter-group">
+                    <h4><i class="fas fa-tags"></i> Categorias</h4>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" data-filter="genero-romance">
+                            <span class="checkmark"></span>
+                            <span>Romance</span>
+                            <span class="count">(128)</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" data-filter="genero-ficcao">
+                            <span class="checkmark"></span>
+                            <span>Ficção Científica</span>
+                            <span class="count">(96)</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" data-filter="genero-humor">
+                            <span class="checkmark"></span>
+                            <span>Humor</span>
+                            <span class="count">(42)</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" data-filter="genero-tecnologia">
+                            <span class="checkmark"></span>
+                            <span>Tecnologia</span>
+                            <span class="count">(75)</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" data-filter="genero-biografia">
+                            <span class="checkmark"></span>
+                            <span>Biografia</span>
+                            <span class="count">(58)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4><i class="fas fa-star"></i> Avaliação</h4>
+                    <div class="rating-filter">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span>e acima</span>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4><i class="fas fa-calendar-alt"></i> Ano de Publicação</h4>
+                    <div class="year-range">
+                        <input type="range" min="1900" max="2024" value="2024" class="year-slider" id="yearSlider">
+                        <div class="year-values">
+                            <span>1900</span>
+                            <span id="currentYear">2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="clear-filters">
+                    <i class="fas fa-redo"></i>
+                    Limpar Filtros
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fas fa-chart-line"></i> Estatísticas</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">2,500+</div>
+                        <div class="stat-label">Livros Digitais</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">800+</div>
+                        <div class="stat-label">Autores</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">150+</div>
+                        <div class="stat-label">Editoras</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Idiomas</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Seção de livros -->
+        <section class="catalog-content">
+            <div class="catalog-header">
+                <div class="header-info">
+                    <h2><i class="fas fa-books"></i> Catálogo Completo</h2>
+                    <p class="result-count">Mostrando <span id="totalResults">0</span> de <span id="totalBooks">0</span> livros</p>
+                </div>
+                
+                <div class="sort-options">
+                    <select class="sort-select">
+                        <option value="relevancia">Ordenar por: Relevância</option>
+                        <option value="titulo-asc">Título (A-Z)</option>
+                        <option value="titulo-desc">Título (Z-A)</option>
+                        <option value="autor-asc">Autor (A-Z)</option>
+                        <option value="ano-desc">Ano (Mais Recente)</option>
+                        <option value="ano-asc">Ano (Mais Antigo)</option>
+                        <option value="avaliacao">Melhor Avaliados</option>
+                    </select>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid de livros -->
+            <div class="books-grid" id="todos-livros">
+                <!-- Os livros serão carregados aqui via JavaScript -->
+            </div>
+
+            <!-- Paginação -->
+            <div class="pagination">
+                <button class="page-btn prev" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                    Anterior
+                </button>
+                <div class="page-numbers">
+                    <button class="page-number active">1</button>
+                    <button class="page-number">2</button>
+                    <button class="page-number">3</button>
+                    <span class="page-ellipsis">...</span>
+                    <button class="page-number">10</button>
+                </div>
+                <button class="page-btn next">
+                    Próxima
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- Mensagem vazia -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>Nenhum livro encontrado</h3>
+                <p>Tente ajustar seus filtros ou termos de busca</p>
+                <button class="reset-search">
+                    <i class="fas fa-redo"></i>
+                    Redefinir busca
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="catalog-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-book-open"></i>
+                    <span>Biblio<span>Tec</span></span>
+                </div>
+                <p>O maior catálogo digital do Brasil</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <p><i class="fas fa-envelope"></i> suporte@bibliotec.com</p>
+                <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 BiblioTec. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal de filtros móveis -->
+    <div class="mobile-filter-modal" id="mobileFilterModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-filter"></i> Filtros</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Conteúdo dos filtros será duplicado aqui -->
+            </div>
+            <div class="modal-footer">
+                <button class="apply-filters">Aplicar Filtros</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botão de filtros móveis -->
+    <button class="mobile-filter-btn" id="mobileFilterBtn">
+        <i class="fas fa-filter"></i>
+        <span>Filtros</span>
+        <span class="filter-count">0</span>
+    </button>
+
+    <script type="module" src="./JS/Catalogo.js" defer></script>
+    
+    <script type="module">
+        import { verificarEstadoLogin } from "./JS/Estrutura.js"; 
+        import { initDarkMode } from "./JS/DarkMode.js";
+
+        initDarkMode();
+        verificarEstadoLogin();
+        
+        // Atualizar status do usuário
+        function atualizarStatusUsuario() {
+            const usuario = JSON.parse(localStorage.getItem('usuarioLogado'));
+            const userStatus = document.getElementById('userStatus');
+            
+            if (usuario) {
+                userStatus.innerHTML = `
+                    <i class="fas fa-user-circle"></i>
+                    <span>${usuario.nome.split(' ')[0]}</span>
+                `;
+                userStatus.style.color = 'var(--cor-verde-agua)';
+            }
+        }
+
+        atualizarStatusUsuario();
+
+        // Filtros interativos
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Aqui você adicionaria a lógica de filtro
+                const filter = this.dataset.filter;
+                console.log(`Filtrando por: ${filter}`);
+            });
+        });
+
+        // Slider de ano
+        const yearSlider = document.getElementById('yearSlider');
+        const currentYear = document.getElementById('currentYear');
+        
+        if (yearSlider) {
+            yearSlider.addEventListener('input', function() {
+                currentYear.textContent = this.value;
+            });
+        }
+
+        // Toggle de visualização
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const view = this.dataset.view;
+                document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const booksGrid = document.querySelector('.books-grid');
+                if (view === 'list') {
+                    booksGrid.classList.add('list-view');
+                } else {
+                    booksGrid.classList.remove('list-view');
+                }
+            });
+        });
+
+        // Filtros móveis
+        const mobileFilterBtn = document.getElementById('mobileFilterBtn');
+        const mobileFilterModal = document.getElementById('mobileFilterModal');
+        const closeModal = document.querySelector('.close-modal');
+        
+        if (mobileFilterBtn && mobileFilterModal) {
+            mobileFilterBtn.addEventListener('click', () => {
+                mobileFilterModal.classList.add('show');
+            });
+            
+            closeModal.addEventListener('click', () => {
+                mobileFilterModal.classList.remove('show');
+            });
+            
+            mobileFilterModal.addEventListener('click', (e) => {
+                if (e.target === mobileFilterModal) {
+                    mobileFilterModal.classList.remove('show');
+                }
+            });
+        }
+
+        // Contador de favoritos
+        function atualizarContadorFavoritos() {
+            const favoritos = JSON.parse(localStorage.getItem('favoritos')) || [];
+            const favoriteCount = document.getElementById('favoriteCount');
+            if (favoriteCount) {
+                favoriteCount.textContent = favoritos.length;
+            }
+        }
+
+        atualizarContadorFavoritos();
+    </script>
+
+    <script>
+        // Dark Mode
+        (function () {
+            const darkModeBtn = document.getElementById('dark-mode-btn');
+            const htmlElement = document.documentElement;
+
+            const isDarkMode = localStorage.getItem('DarkMode') !== 'false';
+
+            if (isDarkMode) {
+                htmlElement.classList.add('dark-mode');
+                if (darkModeBtn) {
+                    darkModeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+                }
+            }
+
+            if (darkModeBtn) {
+                darkModeBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const isCurrentlyDark = htmlElement.classList.contains('dark-mode');
+
+                    if (isCurrentlyDark) {
+                        htmlElement.classList.remove('dark-mode');
+                        darkModeBtn.innerHTML = '<i class="fas fa-moon"></i>';
+                        localStorage.setItem('DarkMode', 'false');
+                    } else {
+                        htmlElement.classList.add('dark-mode');
+                        darkModeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+                        localStorage.setItem('DarkMode', 'true');
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiblioTec - Minhas Reservas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/Inicio.css">
+    <link rel="stylesheet" href="./css/reservas.css">
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.documentElement.classList.add('dark-mode');
+            }
+        });
+    </script>
+</head>
+<body>
+    <!-- Header idêntico à página Início -->
+    <header class="glass-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Biblio<span>Tec</span></h1>
+                    <p>Sua biblioteca digital</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="user-status" id="userStatus">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Convidado</span>
+                </div>
+                <button class="dark-mode-toggle" id="dark-mode-btn" title="Alternar modo escuro/claro">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegação idêntica -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="./inicio.html" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Início</span>
+            </a>
+            <a href="./catalogo.html" class="nav-link">
+                <i class="fas fa-search"></i>
+                <span>Catálogo</span>
+            </a>
+            <a href="./favoritos.html" class="nav-link">
+                <i class="fas fa-heart"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="./reservas.html" class="nav-link active">
+                <i class="fas fa-bookmark"></i>
+                <span>Reservas</span>
+            </a>
+            <a href="./admin.html" id="btnAdminPanel" class="nav-link admin-link" style="display: none;">
+                <i class="fas fa-cogs"></i>
+                <span>Admin</span>
+            </a>
+            <a href="./login.html" class="nav-link login-link" id="btnAuth">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Login</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Conteúdo principal -->
+    <main class="reservas-wrapper">
+        <div class="reservas-header">
+            <h2 class="reservas-titulo">
+                <i class="fas fa-calendar-check"></i> Minhas Reservas
+            </h2>
+            
+            <div class="reservas-stats">
+                <div class="reservas-contador" id="contadorReservas">
+                    0 reservas
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtros de status -->
+        <div class="reservas-filtros">
+            <button class="filtro-btn active" data-status="todas">
+                <i class="fas fa-list"></i> Todas
+            </button>
+            <button class="filtro-btn" data-status="ativas">
+                <i class="fas fa-clock"></i> Ativas
+            </button>
+            <button class="filtro-btn" data-status="pendentes">
+                <i class="fas fa-hourglass-half"></i> Pendentes
+            </button>
+            <button class="filtro-btn" data-status="concluidas">
+                <i class="fas fa-check-circle"></i> Concluídas
+            </button>
+            <button class="filtro-btn" data-status="canceladas">
+                <i class="fas fa-times-circle"></i> Canceladas
+            </button>
+        </div>
+
+        <!-- Lista de reservas -->
+        <div class="reservas-lista" id="gridReservas">
+            <!-- Estado vazio por padrão -->
+            <div class="empty-reservas" id="emptyState">
+                <div class="empty-icon">
+                    <i class="fas fa-calendar-times"></i>
+                </div>
+                <h3>Nenhuma reserva encontrada</h3>
+                <p>Você ainda não fez reservas. Explore nosso catálogo e reserve seus livros favoritos!</p>
+                <a href="./catalogo.html" class="btn-explorar-catalogo">
+                    <i class="fas fa-search"></i> Explorar Catálogo
+                </a>
+            </div>
+            
+            <!-- Reservas serão inseridas via JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer idêntico -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-book-open"></i>
+                    <span>Biblio<span>Tec</span></span>
+                </div>
+                <p>Transformando o acesso ao conhecimento desde 2024</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="./catalogo.html">Catálogo Completo</a></li>
+                    <li><a href="#">Sobre Nós</a></li>
+                    <li><a href="#">Contato</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <p><i class="fas fa-envelope"></i> contato@bibliotec.com</p>
+                <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                <p><i class="fas fa-map-marker-alt"></i> São Paulo, SP</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 BiblioTec. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { initDarkMode, verificarEstadoLogin } from "./JS/Estrutura.js";
+        initDarkMode();
+        verificarEstadoLogin();
+        
+        // Atualizar status do usuário
+        const usuario = JSON.parse(localStorage.getItem('usuarioLogado'));
+        if (usuario) {
+            document.getElementById('userStatus').innerHTML = `
+                <i class="fas fa-user-circle"></i>
+                <span>${usuario.nome.split(' ')[0]}</span>
+            `;
+        }
+        
+        // Adicionar funcionalidade aos filtros
+        document.querySelectorAll('.filtro-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const status = this.getAttribute('data-status');
+                // Filtrar reservas por status
+                filtrarReservas(status);
+            });
+        });
+        
+        function filtrarReservas(status) {
+            const cards = document.querySelectorAll('.reserva-card');
+            cards.forEach(card => {
+                if (status === 'todas' || card.dataset.status === status) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+    
+    <script src="./JS/reservas.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiblioTec - Recuperar Senha</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./css/NovaSenha.css">
+  
+  <!-- Incluir variáveis CSS globalmente -->
+  <style>
+    :root {
+        --cor-azul-turquesa: #4a67df;
+        --cor-verde-agua: #2fd6cb;
+        --cor-cinza-claro: #31414e;
+        --cor-cinza: #26333d;
+        --cor-branco-claro: #e9f0ef;
+        --cor-branca: #ffffff;
+        --verde-sucesso: #2ecc71;
+        --vermelho-alerta: #ff4757;
+        --laranja: #f39c12;
+    }
+  </style>
+</head>
+<body>
+  <main class="login-container">
+    <!-- Botão Dark Mode -->
+    <button class="dark-mode-toggle" id="dark-mode-btn" title="Alternar modo escuro/claro">
+      <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Logo -->
+    <img src="./images/LogoBibliotec.png" alt="Logo BiblioTec" class="logo">
+
+    <!-- Título -->
+    <h1 class="page-title">
+      <i class="fas fa-key"></i> Recuperar Senha
+    </h1>
+    
+    <p class="page-subtitle">
+      Recupere o acesso à sua conta BiblioTec
+    </p>
+
+    <!-- Progress Steps -->
+    <div class="progress-steps">
+      <div class="step active" id="step1">
+        <div class="step-number">1</div>
+        <span class="step-label">Identificação</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="step2">
+        <div class="step-number">2</div>
+        <span class="step-label">Nova Senha</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="step3">
+        <div class="step-number">3</div>
+        <span class="step-label">Confirmação</span>
+      </div>
+    </div>
+
+    <!-- Formulário Passo 1 -->
+    <form id="stepForm" class="step-form active" data-step="1">
+      <div class="form-header">
+        <h3><i class="fas fa-user-check"></i> Verifique sua conta</h3>
+        <p>Digite seu e-mail cadastrado</p>
+      </div>
+
+      <!-- Campo Email -->
+      <div class="input-with-button">
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="seu.email@exemplo.com"
+          class="input-field"
+          required
+          autocomplete="email"
+        >
+        <button type="button" class="btn-suggest" id="suggestEmail">
+          <i class="fas fa-magic"></i>
+        </button>
+      </div>
+
+      <!-- Sugestões de email -->
+      <div class="email-suggestions" id="emailSuggestions">
+        <p class="suggestion-title">Sugestões:</p>
+        <div class="suggestion-buttons">
+          <button type="button" class="suggestion-btn" data-email="estudante@etec.sp.gov.br">
+            <i class="fas fa-graduation-cap"></i> E-mail Escolar
+          </button>
+          <button type="button" class="suggestion-btn" data-email="gmail.com">
+            <i class="fab fa-google"></i> Gmail
+          </button>
+          <button type="button" class="suggestion-btn" data-email="outlook.com">
+            <i class="fab fa-microsoft"></i> Outlook
+          </button>
+        </div>
+      </div>
+
+      <!-- Botão Verificar -->
+      <button type="submit" class="btn-primary">
+        <i class="fas fa-search"></i> Verificar E-mail
+        <span class="loading-spinner" id="spinner1" style="display: none;"></span>
+      </button>
+    </form>
+
+    <!-- Formulário Passo 2 -->
+    <form id="stepForm2" class="step-form" data-step="2" style="display: none;">
+      <div class="form-header">
+        <h3><i class="fas fa-lock"></i> Crie uma nova senha</h3>
+        <p>Digite uma senha segura para sua conta</p>
+      </div>
+
+      <!-- Campo Nova Senha -->
+      <div class="input-with-icon">
+        <input
+          type="password"
+          id="novaSenha"
+          name="novaSenha"
+          placeholder="Nova senha"
+          class="input-field"
+          required
+          minlength="8"
+        >
+        <i class="fas fa-eye toggle-password" data-target="novaSenha"></i>
+      </div>
+
+      <!-- Força da Senha -->
+      <div class="password-strength">
+        <div class="strength-labels">
+          <span>Fraca</span>
+          <span>Média</span>
+          <span>Forte</span>
+        </div>
+        <div class="strength-bar">
+          <div class="strength-fill" id="strengthFill"></div>
+        </div>
+        <div class="strength-text" id="strengthText">Digite uma senha</div>
+      </div>
+
+      <!-- Campo Confirmar Senha -->
+      <div class="input-with-icon">
+        <input
+          type="password"
+          id="confirmarSenha"
+          name="confirmarSenha"
+          placeholder="Confirmar nova senha"
+          class="input-field"
+          required
+        >
+        <i class="fas fa-eye toggle-password" data-target="confirmarSenha"></i>
+      </div>
+
+      <!-- Mensagem de comparação -->
+      <div id="passwordMatch" class="password-match"></div>
+
+      <!-- Requisitos -->
+      <div class="requirements">
+        <p><i class="fas fa-info-circle"></i> A senha deve conter:</p>
+        <ul class="requirement-list">
+          <li class="requirement-item" data-rule="length">
+            <i class="fas fa-circle"></i> Mínimo 8 caracteres
+          </li>
+          <li class="requirement-item" data-rule="uppercase">
+            <i class="fas fa-circle"></i> Letra maiúscula
+          </li>
+          <li class="requirement-item" data-rule="lowercase">
+            <i class="fas fa-circle"></i> Letra minúscula
+          </li>
+          <li class="requirement-item" data-rule="number">
+            <i class="fas fa-circle"></i> Pelo menos 1 número
+          </li>
+          <li class="requirement-item" data-rule="special">
+            <i class="fas fa-circle"></i> Caractere especial (!@#$%&*)
+          </li>
+        </ul>
+      </div>
+
+      <!-- Botões -->
+      <div class="form-buttons">
+        <button type="button" class="btn-secondary" id="btnBackStep1">
+          <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+        <button type="submit" class="btn-primary">
+          <i class="fas fa-save"></i> Salvar Nova Senha
+          <span class="loading-spinner" id="spinner2" style="display: none;"></span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Formulário Passo 3 -->
+    <form id="stepForm3" class="step-form" data-step="3" style="display: none;">
+      <div class="success-animation">
+        <div class="checkmark">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+
+      <div class="form-header">
+        <h3><i class="fas fa-check-circle"></i> Senha Alterada!</h3>
+        <p>Sua senha foi atualizada com sucesso</p>
+      </div>
+
+      <!-- Resumo -->
+      <div class="summary">
+        <div class="summary-item">
+          <i class="fas fa-user"></i>
+          <div>
+            <strong>Usuário:</strong>
+            <span id="userEmail">carregando...</span>
+          </div>
+        </div>
+        <div class="summary-item">
+          <i class="fas fa-clock"></i>
+          <div>
+            <strong>Atualizado em:</strong>
+            <span id="updateTime">--:--</span>
+          </div>
+        </div>
+        <div class="summary-item">
+          <i class="fas fa-shield-alt"></i>
+          <div>
+            <strong>Segurança:</strong>
+            <span id="passwordStrength">Forte</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botões -->
+      <div class="form-buttons">
+        <a href="./Login.html" class="btn-primary">
+          <i class="fas fa-sign-in-alt"></i> Fazer Login
+        </a>
+        <button type="button" class="btn-secondary" id="btnNewRecovery">
+          <i class="fas fa-redo"></i> Nova Recuperação
+        </button>
+      </div>
+    </form>
+
+    <!-- Link para voltar -->
+    <p class="login-link">
+      <a href="./Login.html">
+        <i class="fas fa-arrow-left"></i> Voltar ao Login
+      </a>
+    </p>
+  </main>
+
+  <!-- Script principal -->
+  <script>
+    // Simulação de banco de dados
+    const database = {
+      users: [
+        { email: 'aluno@etec.sp.gov.br', name: 'João Silva', resetToken: null },
+        { email: 'maria@gmail.com', name: 'Maria Santos', resetToken: null },
+        { email: 'pedro@outlook.com', name: 'Pedro Costa', resetToken: null },
+        { email: 'ana@etec.sp.gov.br', name: 'Ana Oliveira', resetToken: null }
+      ],
+      resetTokens: {}
+    };
+
+    // Estado da aplicação
+    const appState = {
+      currentStep: 1,
+      userEmail: '',
+      userData: null,
+      resetToken: null,
+      newPassword: ''
+    };
+
+    // ========== INICIALIZAÇÃO ==========
+    document.addEventListener('DOMContentLoaded', function() {
+      initDarkMode();
+      setupEventListeners();
+      loadStoredData();
+    });
+
+    // ========== DARK MODE ==========
+    function initDarkMode() {
+      const isDarkMode = localStorage.getItem('darkMode') === 'true';
+      if (isDarkMode) {
+        document.documentElement.classList.add('dark-mode');
+        const icon = document.querySelector('#dark-mode-btn i');
+        if (icon) icon.className = 'fas fa-sun';
+      }
+
+      document.getElementById('dark-mode-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        const htmlElement = document.documentElement;
+        const isDarkMode = htmlElement.classList.contains('dark-mode');
+        const icon = this.querySelector('i');
+
+        if (isDarkMode) {
+          htmlElement.classList.remove('dark-mode');
+          icon.className = 'fas fa-moon';
+          localStorage.setItem('darkMode', 'false');
+        } else {
+          htmlElement.classList.add('dark-mode');
+          icon.className = 'fas fa-sun';
+          localStorage.setItem('darkMode', 'true');
+        }
+      });
+    }
+
+    // ========== CONFIGURAÇÃO DE EVENTOS ==========
+    function setupEventListeners() {
+      // Sugestões de email
+      document.getElementById('suggestEmail').addEventListener('click', suggestEmail);
+      document.querySelectorAll('.suggestion-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          fillEmailSuggestion(this.dataset.email);
+        });
+      });
+
+      // Formulário passo 1
+      document.getElementById('stepForm').addEventListener('submit', handleStep1);
+      
+      // Formulário passo 2
+      document.getElementById('stepForm2').addEventListener('submit', handleStep2);
+      document.getElementById('btnBackStep1').addEventListener('click', () => goToStep(1));
+      
+      // Formulário passo 3
+      document.getElementById('btnNewRecovery').addEventListener('click', resetForm);
+      
+      // Validação em tempo real
+      document.getElementById('novaSenha').addEventListener('input', validatePassword);
+      document.getElementById('confirmarSenha').addEventListener('input', checkPasswordMatch);
+      
+      // Toggle password visibility
+      document.querySelectorAll('.toggle-password').forEach(icon => {
+        icon.addEventListener('click', function() {
+          togglePasswordVisibility(this.dataset.target);
+        });
+      });
+    }
+
+    // ========== FUNÇÕES DE AUTOCOMPLETE ==========
+    function suggestEmail() {
+      const emailInput = document.getElementById('email');
+      const commonDomains = ['@gmail.com', '@outlook.com', '@hotmail.com', '@yahoo.com', '@etec.sp.gov.br'];
+      const currentValue = emailInput.value;
+      
+      if (!currentValue.includes('@')) {
+        // Sugerir domínios baseados em provedores comuns
+        const suggestion = currentValue + (currentValue ? '@gmail.com' : 'exemplo@gmail.com');
+        emailInput.value = suggestion;
+        emailInput.focus();
+        
+        // Mostrar animação
+        animateSuggestion();
+      } else {
+        // Completar domínio se possível
+        const parts = currentValue.split('@');
+        if (parts.length === 2 && parts[1] === '') {
+          emailInput.value = parts[0] + '@gmail.com';
+          animateSuggestion();
+        }
+      }
+    }
+
+    function fillEmailSuggestion(domain) {
+      const emailInput = document.getElementById('email');
+      const currentValue = emailInput.value.split('@')[0] || 'exemplo';
+      
+      if (domain.includes('@')) {
+        emailInput.value = domain;
+      } else {
+        emailInput.value = currentValue + '@' + domain;
+      }
+      
+      emailInput.focus();
+      animateSuggestion();
+    }
+
+    function animateSuggestion() {
+      const input = document.getElementById('email');
+      input.classList.add('suggested');
+      setTimeout(() => input.classList.remove('suggested'), 1000);
+    }
+
+    // ========== NAVEGAÇÃO ENTRE PASSOS ==========
+    function goToStep(step) {
+      // Validar transição
+      if (step < 1 || step > 3) return;
+      
+      // Animação de saída
+      document.querySelectorAll('.step-form').forEach(form => {
+        if (form.classList.contains('active')) {
+          form.style.animation = 'slideOutLeft 0.3s ease forwards';
+          setTimeout(() => {
+            form.style.display = 'none';
+            form.style.animation = '';
+          }, 300);
+        }
+      });
+      
+      // Atualizar passos
+      document.querySelectorAll('.step').forEach((s, index) => {
+        s.classList.toggle('active', index + 1 <= step);
+      });
+      
+      // Mostrar novo passo
+      setTimeout(() => {
+        const targetForm = document.querySelector(`[data-step="${step}"]`);
+        if (targetForm) {
+          targetForm.style.display = 'block';
+          targetForm.style.animation = 'slideInRight 0.5s ease forwards';
+          targetForm.classList.add('active');
+          
+          // Focar no primeiro input
+          const firstInput = targetForm.querySelector('input');
+          if (firstInput) firstInput.focus();
+        }
+        
+        appState.currentStep = step;
+      }, 300);
+    }
+
+    // ========== HANDLERS DOS FORMULÁRIOS ==========
+    async function handleStep1(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value.trim();
+      const spinner = document.getElementById('spinner1');
+      
+      // Validação básica
+      if (!email || !email.includes('@')) {
+        showMessage('Por favor, digite um e-mail válido.', 'error');
+        return;
+      }
+      
+      // Mostrar loading
+      spinner.style.display = 'inline-block';
+      
+      // Simular verificação no banco de dados
+      try {
+        // Simular delay de rede
+        await simulateNetworkDelay();
+        
+        // Verificar se usuário existe
+        const user = await checkUserExists(email);
+        
+        if (user) {
+          appState.userEmail = email;
+          appState.userData = user;
+          
+          // Gerar token de recuperação
+          appState.resetToken = generateResetToken();
+          
+          // Simular salvamento no banco
+          await saveResetToken(email, appState.resetToken);
+          
+          // Prosseguir para passo 2
+          goToStep(2);
+          showMessage('E-mail verificado! Agora crie sua nova senha.', 'success');
+        } else {
+          showMessage('Este e-mail não está cadastrado no sistema.', 'error');
+        }
+      } catch (error) {
+        showMessage('Erro ao verificar e-mail. Tente novamente.', 'error');
+      } finally {
+        spinner.style.display = 'none';
+      }
+    }
+
+    async function handleStep2(e) {
+      e.preventDefault();
+      
+      const novaSenha = document.getElementById('novaSenha').value;
+      const confirmarSenha = document.getElementById('confirmarSenha').value;
+      const spinner = document.getElementById('spinner2');
+      
+      // Validações
+      if (novaSenha.length < 8) {
+        showMessage('A senha deve ter pelo menos 8 caracteres.', 'error');
+        return;
+      }
+      
+      if (novaSenha !== confirmarSenha) {
+        showMessage('As senhas não coincidem.', 'error');
+        return;
+      }
+      
+      // Verificar força da senha
+      const strength = calculatePasswordStrength(novaSenha);
+      if (strength < 3) {
+        showMessage('Senha muito fraca. Use uma combinação mais forte.', 'error');
+        return;
+      }
+      
+      // Mostrar loading
+      spinner.style.display = 'inline-block';
+      
+      try {
+        // Simular delay de rede
+        await simulateNetworkDelay();
+        
+        // Simular atualização no banco
+        const success = await updatePasswordInDatabase(appState.userEmail, novaSenha, appState.resetToken);
+        
+        if (success) {
+          appState.newPassword = novaSenha;
+          
+          // Atualizar informações no passo 3
+          document.getElementById('userEmail').textContent = appState.userEmail;
+          document.getElementById('updateTime').textContent = new Date().toLocaleTimeString('pt-BR');
+          document.getElementById('passwordStrength').textContent = getStrengthLabel(strength);
+          
+          // Prosseguir para passo 3
+          goToStep(3);
+        } else {
+          showMessage('Erro ao atualizar senha. Token inválido ou expirado.', 'error');
+        }
+      } catch (error) {
+        showMessage('Erro de conexão. Tente novamente.', 'error');
+      } finally {
+        spinner.style.display = 'none';
+      }
+    }
+
+    // ========== FUNÇÕES DE VALIDAÇÃO ==========
+    function validatePassword() {
+      const password = document.getElementById('novaSenha').value;
+      const strength = calculatePasswordStrength(password);
+      
+      // Atualizar barra de força
+      const fill = document.getElementById('strengthFill');
+      const text = document.getElementById('strengthText');
+      
+      fill.style.width = `${strength * 20}%`;
+      fill.className = 'strength-fill';
+      
+      if (strength <= 1) {
+        fill.classList.add('weak');
+        text.textContent = 'Senha fraca';
+        text.style.color = 'var(--vermelho-alerta)';
+      } else if (strength <= 3) {
+        fill.classList.add('medium');
+        text.textContent = 'Senha média';
+        text.style.color = 'var(--laranja)';
+      } else {
+        fill.classList.add('strong');
+        text.textContent = 'Senha forte';
+        text.style.color = 'var(--verde-sucesso)';
+      }
+      
+      // Atualizar checklist
+      updateRequirementsChecklist(password);
+    }
+
+    function calculatePasswordStrength(password) {
+      let strength = 0;
+      
+      // Comprimento
+      if (password.length >= 8) strength += 1;
+      if (password.length >= 12) strength += 1;
+      
+      // Variedade de caracteres
+      if (/[A-Z]/.test(password)) strength += 1;
+      if (/[a-z]/.test(password)) strength += 1;
+      if (/[0-9]/.test(password)) strength += 1;
+      if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+      
+      return strength;
+    }
+
+    function updateRequirementsChecklist(password) {
+      const requirements = {
+        length: password.length >= 8,
+        uppercase: /[A-Z]/.test(password),
+        lowercase: /[a-z]/.test(password),
+        number: /[0-9]/.test(password),
+        special: /[^A-Za-z0-9]/.test(password)
+      };
+      
+      Object.keys(requirements).forEach(rule => {
+        const item = document.querySelector(`[data-rule="${rule}"]`);
+        if (item) {
+          const icon = item.querySelector('i');
+          if (requirements[rule]) {
+            item.classList.add('valid');
+            icon.className = 'fas fa-check-circle';
+          } else {
+            item.classList.remove('valid');
+            icon.className = 'fas fa-circle';
+          }
+        }
+      });
+    }
+
+    function checkPasswordMatch() {
+      const novaSenha = document.getElementById('novaSenha').value;
+      const confirmarSenha = document.getElementById('confirmarSenha').value;
+      const matchDiv = document.getElementById('passwordMatch');
+      
+      if (!confirmarSenha) {
+        matchDiv.innerHTML = '';
+        return;
+      }
+      
+      if (novaSenha === confirmarSenha) {
+        matchDiv.innerHTML = '<i class="fas fa-check"></i> Senhas coincidem';
+        matchDiv.className = 'password-match valid';
+      } else {
+        matchDiv.innerHTML = '<i class="fas fa-times"></i> Senhas diferentes';
+        matchDiv.className = 'password-match invalid';
+      }
+    }
+
+    function togglePasswordVisibility(targetId) {
+      const input = document.getElementById(targetId);
+      const icon = document.querySelector(`[data-target="${targetId}"]`);
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fas fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fas fa-eye';
+      }
+    }
+
+    // ========== FUNÇÕES DO BANCO DE DADOS (SIMULAÇÃO) ==========
+    async function checkUserExists(email) {
+      // Simular consulta ao banco
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          const user = database.users.find(u => u.email === email);
+          resolve(user || null);
+        }, 800);
+      });
+    }
+
+    function generateResetToken() {
+      // Gerar token aleatório
+      return 'reset_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
+    }
+
+    async function saveResetToken(email, token) {
+      // Simular salvamento no banco
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          database.resetTokens[email] = {
+            token,
+            expires: Date.now() + 3600000 // 1 hora
+          };
+          resolve(true);
+        }, 500);
+      });
+    }
+
+    async function updatePasswordInDatabase(email, newPassword, token) {
+      // Simular atualização no banco
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          // Verificar token
+          const storedToken = database.resetTokens[email];
+          if (!storedToken || storedToken.token !== token) {
+            resolve(false);
+            return;
+          }
+          
+          // Simular atualização (em um sistema real, isso seria encriptado)
+          const user = database.users.find(u => u.email === email);
+          if (user) {
+            user.password = newPassword; // Em produção, isso seria hash!
+            delete database.resetTokens[email];
+            resolve(true);
+          } else {
+            resolve(false);
+          }
+        }, 1000);
+      });
+    }
+
+    // ========== UTILITÁRIOS ==========
+    function showMessage(text, type) {
+      // Criar ou reutilizar elemento de mensagem
+      let messageDiv = document.querySelector('.message');
+      if (!messageDiv) {
+        messageDiv = document.createElement('div');
+        messageDiv.className = 'message';
+        document.querySelector('.login-container').insertBefore(messageDiv, document.querySelector('form'));
+      }
+      
+      messageDiv.textContent = text;
+      messageDiv.className = `message ${type}`;
+      messageDiv.style.display = 'block';
+      
+      // Animação
+      messageDiv.style.animation = 'fadeInUp 0.5s ease';
+      
+      // Auto-remover após 5 segundos
+      setTimeout(() => {
+        messageDiv.style.animation = 'fadeOut 0.5s ease forwards';
+        setTimeout(() => {
+          messageDiv.style.display = 'none';
+        }, 500);
+      }, 5000);
+    }
+
+    function getStrengthLabel(strength) {
+      if (strength <= 2) return 'Fraca';
+      if (strength <= 4) return 'Média';
+      return 'Forte';
+    }
+
+    function simulateNetworkDelay() {
+      return new Promise(resolve => setTimeout(resolve, 800 + Math.random() * 700));
+    }
+
+    function resetForm() {
+      // Resetar estado
+      appState.currentStep = 1;
+      appState.userEmail = '';
+      appState.userData = null;
+      appState.resetToken = null;
+      appState.newPassword = '';
+      
+      // Resetar formulários
+      document.getElementById('email').value = '';
+      document.getElementById('novaSenha').value = '';
+      document.getElementById('confirmarSenha').value = '';
+      
+      // Resetar validações
+      document.getElementById('strengthFill').style.width = '0%';
+      document.getElementById('strengthText').textContent = 'Digite uma senha';
+      document.getElementById('passwordMatch').innerHTML = '';
+      
+      // Voltar para passo 1
+      goToStep(1);
+    }
+
+    function loadStoredData() {
+      // Carregar email salvo localmente (se existir)
+      const savedEmail = localStorage.getItem('lastLoginEmail');
+      if (savedEmail) {
+        document.getElementById('email').value = savedEmail;
+      }
+    }
+
+    // ========== ANIMAÇÕES CSS DINÂMICAS ==========
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideInRight {
+        from { opacity: 0; transform: translateX(30px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      
+      @keyframes slideOutLeft {
+        from { opacity: 1; transform: translateX(0); }
+        to { opacity: 0; transform: translateX(-30px); }
+      }
+      
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      @keyframes fadeOut {
+        from { opacity: 1; }
+        to { opacity: 0; }
+      }
+      
+      @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+      }
+      
+      @keyframes checkmark {
+        0% { transform: scale(0); opacity: 0; }
+        50% { transform: scale(1.2); opacity: 1; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      
+      .suggested {
+        animation: pulse 0.5s ease;
+        border-color: var(--cor-verde-agua) !important;
+        box-shadow: 0 0 0 3px rgba(47, 214, 203, 0.2) !important;
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

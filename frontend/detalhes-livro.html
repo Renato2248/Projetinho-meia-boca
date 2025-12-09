@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BiblioTec - Detalhes do Livro</title>
+    <link rel="stylesheet" href="./css/Detalhes-livro.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        if (localStorage.getItem('darkMode') !== 'false') {
+            document.documentElement.classList.add('dark-mode');
+        }
+    </script>
+</head>
+<body>
+    <!-- Header com efeito de vidro -->
+    <header class="glass-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <a href="./inicio.html" class="back-home">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <div class="logo-circle">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Detalhes<span>Livro</span></h1>
+                    <p>BiblioTec - Biblioteca Digital</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="breadcrumb">
+                    <a href="./inicio.html">Início</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <a href="./catalogo.html">Catálogo</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="current">Detalhes</span>
+                </div>
+                <button class="dark-mode-toggle" id="dark-mode-btn" title="Alternar modo escuro/claro">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="book-details-container" id="detalhes-container">
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-content">
+                <div class="loading-spinner">
+                    <i class="fas fa-book"></i>
+                </div>
+                <p>Carregando informações do livro...</p>
+            </div>
+        </div>
+
+        <!-- Conteúdo será carregado aqui -->
+    </main>
+
+    <!-- Modal de reserva -->
+    <div class="modal" id="reserveModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-check"></i> Reservar Livro</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Você tem certeza que deseja reservar este livro?</p>
+                <div class="reserve-info">
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Período de reserva:</strong>
+                            <span>7 dias</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div>
+                            <strong>Importante:</strong>
+                            <span>Atrasos geram multa de R$ 2,00 por dia</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-cancel">Cancelar</button>
+                    <button class="btn-confirm">Confirmar Reserva</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de notificação -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <div class="toast-message">
+                <strong>Sucesso!</strong>
+                <p>Livro adicionado aos favoritos</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="./JS/detalhes-livro.js" defer></script>
+    <script>
+        // Dark Mode
+        const darkModeBtn = document.getElementById('dark-mode-btn');
+        const htmlElement = document.documentElement;
+        
+        const isDarkMode = localStorage.getItem('darkMode') !== 'false';
+        if (isDarkMode && darkModeBtn) {
+            darkModeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        
+        if (darkModeBtn) {
+            darkModeBtn.addEventListener('click', function() {
+                const isCurrentlyDark = htmlElement.classList.contains('dark-mode');
+                
+                if (isCurrentlyDark) {
+                    htmlElement.classList.remove('dark-mode');
+                    darkModeBtn.innerHTML = '<i class="fas fa-moon"></i>';
+                    localStorage.setItem('darkMode', 'false');
+                } else {
+                    htmlElement.classList.add('dark-mode');
+                    darkModeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+                    localStorage.setItem('darkMode', 'true');
+                }
+            });
+        }
+
+        // Simular carregamento inicial
+        document.addEventListener('DOMContentLoaded', function() {
+            // Esta função será substituída pelo carregamento real do JS
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').style.display = 'none';
+                loadBookDetails();
+            }, 1000);
+        });
+
+        function loadBookDetails() {
+            const container = document.getElementById('detalhes-container');
+            
+            // Conteúdo exemplo - será substituído pelo JS real
+            container.innerHTML = `
+                <div class="book-details-wrapper">
+                    <!-- Cabeçalho do livro -->
+                    <div class="book-header">
+                        <div class="book-cover-hero">
+                            <div class="cover-container">
+                                <img src="https://covers.openlibrary.org/b/id/10414541-L.jpg" alt="Capa do Livro" class="book-cover-main">
+                                <div class="cover-overlay">
+                                    <button class="btn-enlarge">
+                                        <i class="fas fa-expand"></i>
+                                        Ampliar
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="cover-badges">
+                                <span class="badge bestseller">
+                                    <i class="fas fa-crown"></i>
+                                    Mais Vendido
+                                </span>
+                                <span class="badge discount">
+                                    <i class="fas fa-percentage"></i>
+                                    20% OFF
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="book-info-hero">
+                            <div class="book-title-section">
+                                <h1 class="book-title">O Nome do Vento</h1>
+                                <p class="book-subtitle">O temor de um homem sábio - Primeiro Dia</p>
+                                <div class="book-author">
+                                    <img src="https://i.pravatar.cc/50?img=8" alt="Autor" class="author-avatar">
+                                    <div>
+                                        <h3>Patrick Rothfuss</h3>
+                                        <p>Autor Bestseller • 15 livros publicados</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="book-meta-grid">
+                                <div class="meta-card">
+                                    <i class="fas fa-star"></i>
+                                    <div>
+                                        <strong>4.7/5</strong>
+                                        <span>Avaliação</span>
+                                    </div>
+                                </div>
+                                <div class="meta-card">
+                                    <i class="fas fa-users"></i>
+                                    <div>
+                                        <strong>12.5k</strong>
+                                        <span>Leitores</span>
+                                    </div>
+                                </div>
+                                <div class="meta-card">
+                                    <i class="fas fa-book-open"></i>
+                                    <div>
+                                        <strong>662</strong>
+                                        <span>Páginas</span>
+                                    </div>
+                                </div>
+                                <div class="meta-card">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <div>
+                                        <strong>2007</strong>
+                                        <span>Publicação</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="book-status-section">
+                                <div class="status-indicator available">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Disponível para empréstimo</span>
+                                </div>
+                                <div class="stock-info">
+                                    <i class="fas fa-box"></i>
+                                    <span><strong>5</strong> cópias disponíveis</span>
+                                </div>
+                            </div>
+
+                            <div class="book-actions">
+                                <button class="btn-action primary" id="btnReserve">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Reservar Agora</span>
+                                </button>
+                                <button class="btn-action secondary" id="btnFavorite">
+                                    <i class="fas fa-heart"></i>
+                                    <span>Adicionar aos Favoritos</span>
+                                </button>
+                                <button class="btn-action tertiary">
+                                    <i class="fas fa-download"></i>
+                                    <span>Baixar E-book</span>
+                                </button>
+                            </div>
+
+                            <div class="book-price-section">
+                                <div class="price-info">
+                                    <div class="current-price">R$ 49,90</div>
+                                    <div class="original-price">R$ 62,90</div>
+                                    <div class="price-discount">Economize 20%</div>
+                                </div>
+                                <div class="format-selector">
+                                    <button class="format-btn active">Físico</button>
+                                    <button class="format-btn">E-book</button>
+                                    <button class="format-btn">Audiolivro</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conteúdo detalhado -->
+                    <div class="book-content">
+                        <!-- Navegação por tabs -->
+                        <div class="content-tabs">
+                            <button class="tab-btn active" data-tab="sinopse">
+                                <i class="fas fa-book-open"></i>
+                                Sinopse
+                            </button>
+                            <button class="tab-btn" data-tab="details">
+                                <i class="fas fa-info-circle"></i>
+                                Detalhes
+                            </button>
+                            <button class="tab-btn" data-tab="reviews">
+                                <i class="fas fa-star"></i>
+                                Avaliações
+                                <span class="tab-badge">128</span>
+                            </button>
+                            <button class="tab-btn" data-tab="related">
+                                <i class="fas fa-layer-group"></i>
+                                Relacionados
+                            </button>
+                        </div>
+
+                        <!-- Conteúdo das tabs -->
+                        <div class="tab-content active" id="sinopse">
+                            <div class="tab-section">
+                                <h2><i class="fas fa-quote-left"></i> Sobre o Livro</h2>
+                                <p class="synopsis-text">
+                                    Kvothe é um personagem de lendas. Herói ou vilão, assassino ou salvador, 
+                                    sua história é contada em tavernas por todo o mundo. Agora, pela primeira vez, 
+                                    ele revela a verdade por trás dos mitos. 
+                                    <br><br>
+                                    "O Nome do Vento" narra a infância de Kvothe entre uma trupe de artistas itinerantes, 
+                                    os anos vividos como um mendigo nas ruas de uma grande cidade e sua entrada em uma 
+                                    escola de magia, onde começa a trilhar um caminho que o tornará o mais temido e 
+                                    respeitado mago de seu tempo.
+                                    <br><br>
+                                    Uma história de magia, música, amor e perda, escrita com uma prosa poética que 
+                                    cativa desde a primeira página. O primeiro volume da série "A Crônica do Matador do Rei" 
+                                    já se tornou um clássico da fantasia moderna.
+                                </p>
+                                
+                                <div class="highlights">
+                                    <h3><i class="fas fa-gem"></i> Destaques</h3>
+                                    <div class="highlight-grid">
+                                        <div class="highlight-item">
+                                            <i class="fas fa-award"></i>
+                                            <span>Vencedor do Prêmio Quill</span>
+                                        </div>
+                                        <div class="highlight-item">
+                                            <i class="fas fa-globe-americas"></i>
+                                            <span>Traduzido para 35 idiomas</span>
+                                        </div>
+                                        <div class="highlight-item">
+                                            <i class="fas fa-chart-line"></i>
+                                            <span>3 milhões de cópias vendidas</span>
+                                        </div>
+                                        <div class="highlight-item">
+                                            <i class="fas fa-clock"></i>
+                                            <span>15 horas de leitura média</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-content" id="details">
+                            <div class="details-grid">
+                                <div class="detail-item">
+                                    <strong>Editora:</strong>
+                                    <span>Arqueiro</span>
+                                </div>
+                                <div class="detail-item">
+                                    <strong>ISBN:</strong>
+                                    <span>978-85-8041-445-9</span>
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Páginas:</strong>
+                                    <span>662 páginas</span>
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Idioma:</strong>
+                                    <span>Português (BR)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Formato:</strong>
+                                    <span>Capa comum • 16x23cm</span>
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Peso:</strong>
+                                    <span>850g</span>
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Categoria:</strong>
+                                    <span class="category-tag">Fantasia</span>
+                                    <span class="category-tag">Aventura</span>
+                                    <span class="category-tag">Ficção</span>
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Faixa Etária:</strong>
+                                    <span>16+ anos</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-content" id="reviews">
+                            <div class="reviews-container">
+                                <div class="rating-overview">
+                                    <div class="average-rating">
+                                        <div class="rating-score">4.7</div>
+                                        <div class="rating-stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                        </div>
+                                        <div class="rating-count">Baseado em 128 avaliações</div>
+                                    </div>
+                                    <div class="rating-bars">
+                                        <div class="rating-bar">
+                                            <span>5 estrelas</span>
+                                            <div class="bar">
+                                                <div class="fill" style="width: 65%"></div>
+                                            </div>
+                                            <span>65%</span>
+                                        </div>
+                                        <div class="rating-bar">
+                                            <span>4 estrelas</span>
+                                            <div class="bar">
+                                                <div class="fill" style="width: 20%"></div>
+                                            </div>
+                                            <span>20%</span>
+                                        </div>
+                                        <div class="rating-bar">
+                                            <span>3 estrelas</span>
+                                            <div class="bar">
+                                                <div class="fill" style="width: 10%"></div>
+                                            </div>
+                                            <span>10%</span>
+                                        </div>
+                                        <div class="rating-bar">
+                                            <span>2 estrelas</span>
+                                            <div class="bar">
+                                                <div class="fill" style="width: 3%"></div>
+                                            </div>
+                                            <span>3%</span>
+                                        </div>
+                                        <div class="rating-bar">
+                                            <span>1 estrela</span>
+                                            <div class="bar">
+                                                <div class="fill" style="width: 2%"></div>
+                                            </div>
+                                            <span>2%</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="review-list">
+                                    <div class="review-card">
+                                        <div class="review-header">
+                                            <img src="https://i.pravatar.cc/40?img=1" alt="Usuário" class="review-avatar">
+                                            <div class="review-info">
+                                                <strong>Maria Silva</strong>
+                                                <div class="review-rating">
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                </div>
+                                            </div>
+                                            <span class="review-date">2 dias atrás</span>
+                                        </div>
+                                        <p class="review-text">
+                                            Simplesmente incrível! A escrita do Rothfuss é hipnotizante. 
+                                            Kvothe é um dos personagens mais complexos que já li.
+                                        </p>
+                                    </div>
+
+                                    <div class="review-card">
+                                        <div class="review-header">
+                                            <img src="https://i.pravatar.cc/40?img=2" alt="Usuário" class="review-avatar">
+                                            <div class="review-info">
+                                                <strong>João Santos</strong>
+                                                <div class="review-rating">
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="far fa-star"></i>
+                                                </div>
+                                            </div>
+                                            <span class="review-date">1 semana atrás</span>
+                                        </div>
+                                        <p class="review-text">
+                                            A história é envolvente, mas o ritmo às vezes é lento demais. 
+                                            Ainda assim, recomendo para fãs de fantasia.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-content" id="related">
+                            <div class="related-books">
+                                <h3><i class="fas fa-books"></i> Livros Relacionados</h3>
+                                <div class="related-grid">
+                                    <!-- Livros relacionados serão carregados aqui -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Adicionar interatividade
+            setupBookInteractions();
+        }
+
+        function setupBookInteractions() {
+            // Tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    
+                    // Atualizar tabs
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Atualizar conteúdo
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+
+            // Botões de formato
+            document.querySelectorAll('.format-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.format-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Botão de reserva
+            const reserveBtn = document.getElementById('btnReserve');
+            const reserveModal = document.getElementById('reserveModal');
+            
+            if (reserveBtn && reserveModal) {
+                reserveBtn.addEventListener('click', () => {
+                    reserveModal.classList.add('show');
+                });
+
+                const closeModal = reserveModal.querySelector('.close-modal');
+                const cancelBtn = reserveModal.querySelector('.btn-cancel');
+                const confirmBtn = reserveModal.querySelector('.btn-confirm');
+
+                const closeReserveModal = () => reserveModal.classList.remove('show');
+
+                closeModal.addEventListener('click', closeReserveModal);
+                cancelBtn.addEventListener('click', closeReserveModal);
+                confirmBtn.addEventListener('click', () => {
+                    closeReserveModal();
+                    showToast('Livro reservado com sucesso!');
+                });
+
+                reserveModal.addEventListener('click', (e) => {
+                    if (e.target === reserveModal) {
+                        closeReserveModal();
+                    }
+                });
+            }
+
+            // Botão de favoritos
+            const favoriteBtn = document.getElementById('btnFavorite');
+            if (favoriteBtn) {
+                favoriteBtn.addEventListener('click', function() {
+                    const isFavorite = this.classList.toggle('active');
+                    
+                    if (isFavorite) {
+                        this.innerHTML = '<i class="fas fa-heart"></i><span>Remover dos Favoritos</span>';
+                        showToast('Livro adicionado aos favoritos!');
+                    } else {
+                        this.innerHTML = '<i class="fas fa-heart"></i><span>Adicionar aos Favoritos</span>';
+                    }
+                });
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const messageEl = toast.querySelector('.toast-message p');
+            
+            messageEl.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
